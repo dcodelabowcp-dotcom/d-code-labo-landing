@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="中学受験の日本史年号を、復習アルゴリズムと語呂・解説で学べるAndroidアプリ『年号道場』の公式ページです。">
+  <title>年号道場 | 中学受験 日本史年号学習アプリ</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --green: #31594c;
+      --green-deep: #203f36;
+      --green-soft: #e5f0eb;
+      --gold: #f6c95e;
+      --cream: #f7f4ec;
+      --paper: #fffdf8;
+      --text: #17231f;
+      --sub: #64706b;
+      --line: #d9e1dd;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      color: var(--text);
+      background: var(--cream);
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI",
+        "Hiragino Sans", "Yu Gothic", Meiryo, sans-serif;
+      line-height: 1.75;
+    }
+    a { color: inherit; }
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      border-bottom: 1px solid rgba(217, 225, 221, .9);
+      background: rgba(247, 244, 236, .94);
+      backdrop-filter: blur(14px);
+    }
+    .nav {
+      width: min(1040px, calc(100% - 32px));
+      margin: auto;
+      min-height: 66px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+    }
+    .brand { color: var(--green-deep); font-weight: 900; text-decoration: none; }
+    .nav-links { display: flex; gap: 18px; font-size: 13px; color: var(--sub); }
+    .nav-links a { text-decoration: none; }
+    .hero {
+      overflow: hidden;
+      background:
+        radial-gradient(circle at 85% 15%, rgba(246, 201, 94, .30), transparent 28%),
+        linear-gradient(145deg, var(--green-deep), #477665);
+      color: #fff;
+    }
+    .hero-inner {
+      width: min(1040px, calc(100% - 32px));
+      min-height: 510px;
+      margin: auto;
+      display: grid;
+      grid-template-columns: 1.15fr .85fr;
+      align-items: center;
+      gap: 42px;
+      padding: 64px 0;
+    }
+    .eyebrow {
+      display: inline-flex;
+      padding: 6px 12px;
+      border: 1px solid rgba(255,255,255,.25);
+      border-radius: 999px;
+      background: rgba(255,255,255,.10);
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: .08em;
+    }
+    h1 { margin: 18px 0 12px; font-size: clamp(42px, 8vw, 72px); line-height: 1.05; letter-spacing: .04em; }
+    .hero-copy { max-width: 620px; margin: 0; color: rgba(255,255,255,.88); font-size: clamp(16px, 2vw, 20px); }
+    .hero-note { margin-top: 18px; font-size: 13px; color: rgba(255,255,255,.72); }
+    .year-card {
+      width: min(100%, 360px);
+      margin: auto;
+      padding: 30px 24px;
+      border: 1px solid rgba(255,255,255,.32);
+      border-radius: 28px;
+      background: rgba(255,255,255,.13);
+      box-shadow: 0 28px 70px rgba(0,0,0,.22);
+      backdrop-filter: blur(14px);
+      text-align: center;
+    }
+    .year-label { font-size: 13px; color: rgba(255,255,255,.78); }
+    .digits { display: flex; justify-content: center; gap: 8px; margin: 18px 0; }
+    .digit {
+      width: 58px;
+      padding: 10px 0;
+      border: 2px solid #ff817b;
+      border-radius: 11px;
+      background: #fff8f5;
+      color: #202723;
+      font-size: 30px;
+      font-weight: 900;
+    }
+    .mnemonic { padding: 13px 12px; border-radius: 13px; background: #ffe39b; color: #6c4917; font-weight: 900; }
+    main section { padding: 72px 16px; }
+    .inner { width: min(1040px, 100%); margin: auto; }
+    .section-kicker { margin: 0 0 6px; color: #a26a16; font-size: 12px; font-weight: 900; letter-spacing: .12em; }
+    h2 { margin: 0 0 14px; color: var(--green-deep); font-size: clamp(27px, 4vw, 38px); line-height: 1.35; }
+    .section-lead { max-width: 720px; margin: 0 0 30px; color: var(--sub); }
+    .features { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+    .feature {
+      min-height: 190px;
+      padding: 22px;
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      background: var(--paper);
+      box-shadow: 0 12px 32px rgba(49, 89, 76, .07);
+    }
+    .feature-icon {
+      width: 42px;
+      height: 42px;
+      display: grid;
+      place-items: center;
+      border-radius: 13px;
+      background: var(--green-soft);
+      color: var(--green);
+      font-size: 21px;
+    }
+    .feature h3 { margin: 14px 0 7px; color: var(--green-deep); font-size: 17px; }
+    .feature p { margin: 0; color: var(--sub); font-size: 14px; }
+    .learning { background: #fff; }
+    .steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0; counter-reset: step; }
+    .step { position: relative; padding: 22px 28px 22px 72px; counter-increment: step; }
+    .step::before {
+      content: counter(step);
+      position: absolute;
+      left: 18px;
+      top: 22px;
+      width: 38px;
+      height: 38px;
+      display: grid;
+      place-items: center;
+      border-radius: 50%;
+      background: var(--green);
+      color: #fff;
+      font-weight: 900;
+    }
+    .step + .step { border-left: 1px solid var(--line); }
+    .step h3 { margin: 0 0 5px; font-size: 16px; }
+    .step p { margin: 0; color: var(--sub); font-size: 14px; }
+    .privacy-box {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      align-items: center;
+      gap: 20px;
+      padding: 28px;
+      border-radius: 22px;
+      background: var(--green-deep);
+      color: #fff;
+    }
+    .privacy-box h2 { color: #fff; font-size: 25px; }
+    .privacy-box p { margin: 0; color: rgba(255,255,255,.78); }
+    .button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 46px;
+      padding: 0 19px;
+      border-radius: 999px;
+      background: var(--gold);
+      color: #4d3713;
+      font-weight: 900;
+      text-decoration: none;
+      white-space: nowrap;
+    }
+    footer { padding: 28px 16px; border-top: 1px solid var(--line); color: var(--sub); font-size: 13px; }
+    .footer-inner { width: min(1040px, 100%); margin: auto; display: flex; justify-content: space-between; gap: 18px; flex-wrap: wrap; }
+    .footer-links { display: flex; gap: 16px; flex-wrap: wrap; }
+    @media (max-width: 780px) {
+      .nav-links { display: none; }
+      .hero-inner { grid-template-columns: 1fr; min-height: auto; padding: 52px 0; }
+      .features, .steps { grid-template-columns: 1fr; }
+      .step + .step { border-left: 0; border-top: 1px solid var(--line); }
+      .privacy-box { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="nav">
+      <a class="brand" href="/apps/nengo/">年号道場</a>
+      <nav class="nav-links" aria-label="ページ内メニュー">
+        <a href="#features">主な機能</a>
+        <a href="#learning">学び方</a>
+        <a href="/privacy/nengo/">プライバシー</a>
+        <a href="mailto:dcodelabowcp@gmail.com">お問い合わせ</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="hero-inner">
+        <div>
+          <span class="eyebrow">中学受験・日本史</span>
+          <h1>年号道場</h1>
+          <p class="hero-copy">年号を答えるだけで終わらせない。出来事のつながりと復習のタイミングまで設計した、日本史年号学習アプリです。</p>
+          <p class="hero-note">Android版・Google Playで公開準備中</p>
+        </div>
+        <div class="year-card" aria-label="年号問題のイメージ">
+          <div class="year-label">邪馬台国</div>
+          <strong>卑弥呼が魏に使いを送る</strong>
+          <div class="digits" aria-label="239年">
+            <span class="digit">2</span><span class="digit">3</span><span class="digit">9</span>
+          </div>
+          <div class="mnemonic">二三九、卑弥呼の使者は魏へ向かう</div>
+        </div>
+      </div>
+    </section>
+
+    <section id="features">
+      <div class="inner">
+        <p class="section-kicker">FEATURES</p>
+        <h2>覚えるための機能を、ひとつに。</h2>
+        <p class="section-lead">古代から現代までの重要年号を、語呂・正解知識・歴史のつながりとともに学習できます。</p>
+        <div class="features">
+          <article class="feature"><div class="feature-icon">復</div><h3>今日の復習</h3><p>回答履歴や定着度から、いま復習すべき問題を自動で選びます。</p></article>
+          <article class="feature"><div class="feature-icon">年</div><h3>全180問</h3><p>時代別・優先度別に、中学受験で押さえたい日本史年号を学べます。</p></article>
+          <article class="feature"><div class="feature-icon">語</div><h3>語呂と直接暗記</h3><p>無理のない語呂と直接暗記を使い分け、覚え方を明確に示します。</p></article>
+          <article class="feature"><div class="feature-icon">線</div><h3>つながる歴史</h3><p>出来事を点で終わらせず、前後の流れや関連語句まで解説します。</p></article>
+          <article class="feature"><div class="feature-icon">記</div><h3>間違いノート</h3><p>間違えた問題を単元ごとに確認し、PDFでも復習できます。</p></article>
+          <article class="feature"><div class="feature-icon">声</div><h3>読み上げ対応</h3><p>問題文と解説を端末の音声読み上げ機能で聞くことができます。</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="learning" id="learning">
+      <div class="inner">
+        <p class="section-kicker">LEARNING FLOW</p>
+        <h2>解く、理解する、忘れる前に戻る。</h2>
+        <div class="steps">
+          <article class="step"><h3>時代や優先度から挑戦</h3><p>短いセッションでテンポよく回答し、重要年号を一巡します。</p></article>
+          <article class="step"><h3>解説で知識をつなぐ</h3><p>正解年だけでなく、語呂、背景、関連する出来事も確認します。</p></article>
+          <article class="step"><h3>復習予定に沿って定着</h3><p>間隔反復と定着判定により、必要な問題へ繰り返し取り組みます。</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="inner privacy-box">
+        <div>
+          <h2>学習データは端末の中に。</h2>
+          <p>広告・アカウント登録・利用者追跡はありません。学習履歴は端末内に保存されます。</p>
+        </div>
+        <a class="button" href="/privacy/nengo/">プライバシーポリシー</a>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="footer-inner">
+      <div>© D-Code Labo / 年号道場</div>
+      <div class="footer-links">
+        <a href="/">運営者サイト</a>
+        <a href="/privacy/nengo/">プライバシーポリシー</a>
+        <a href="mailto:dcodelabowcp@gmail.com">お問い合わせ</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
